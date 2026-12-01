@@ -14,7 +14,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.util.List;
@@ -47,18 +46,18 @@ public class ItemsTrackerClient implements ClientModInitializer {
         });
 
         ClientPlayNetworking.registerGlobalReceiver(NetworkingStuff.ShowToastPayload.ID, (payload, context) -> {
-            Minecraft.getInstance().getToastManager().addToast(new SystemToast(SystemToast.SystemToastId.WORLD_ACCESS_FAILURE, Component.literal(payload.title()), Component.literal(payload.description())));
+            Minecraft.getInstance().gui.toastManager().addToast(new SystemToast(SystemToast.SystemToastId.WORLD_ACCESS_FAILURE, Component.literal(payload.title()), Component.literal(payload.description())));
         });
 
         keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "Open remaining items screen",
-                GLFW.GLFW_KEY_X,
+                27,
                 KeyMapping.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
             if (keyBinding.isDown()){
-                minecraftClient.setScreen(new RemainingItemsScreen(12));
+                minecraftClient.gui.setScreen(new RemainingItemsScreen(12));
             }
         });
 

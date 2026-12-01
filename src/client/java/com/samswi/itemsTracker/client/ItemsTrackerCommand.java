@@ -18,12 +18,12 @@ public class ItemsTrackerCommand {
         dispatcher.register(literal("itemstracker")
                 .then(literal("view_remaining")
                         .executes(commandContext -> {
-                            Executors.newScheduledThreadPool(1).schedule(()  -> client.execute(() -> client.setScreen(new RemainingItemsScreen(12))),  1, TimeUnit.MILLISECONDS);
+                            Executors.newScheduledThreadPool(1).schedule(()  -> client.execute(() -> client.gui.setScreen(new RemainingItemsScreen(12))),  1, TimeUnit.MILLISECONDS);
                             return 0;
                         }))
                 .then(literal("config")
                         .executes(commandContext -> {
-                            Executors.newScheduledThreadPool(1).schedule(()  -> client.execute(() -> client.setScreen(new ItemsTrackerConfigScreen())),  1, TimeUnit.MILLISECONDS);
+                            Executors.newScheduledThreadPool(1).schedule(()  -> client.execute(() -> client.gui.setScreen(new ItemsTrackerConfigScreen())),  1, TimeUnit.MILLISECONDS);
                             return 0;
                         })));
     }
