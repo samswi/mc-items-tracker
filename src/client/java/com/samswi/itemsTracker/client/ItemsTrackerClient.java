@@ -30,7 +30,7 @@ public class ItemsTrackerClient implements ClientModInitializer {
     public void onInitializeClient() {
         ItemsTrackerConfig.loadConfig();
 
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, HUDRenderer.IDENTIFIER, HUDRenderer::render);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, HUDRenderer.IDENTIFIER, new HUDRenderer());
 
         ClientCommandRegistrationCallback.EVENT.register(ItemsTrackerCommand::register);
 

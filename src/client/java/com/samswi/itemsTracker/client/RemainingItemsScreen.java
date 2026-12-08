@@ -3,6 +3,7 @@ package com.samswi.itemsTracker.client;
 import com.samswi.itemsTracker.ItemsTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ItemDisplayWidget;
@@ -11,7 +12,6 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -102,11 +102,11 @@ public class RemainingItemsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        context.blit(RenderPipelines.GUI_TEXTURED, Screen.FOOTER_SEPARATOR, 0, this.height - this.layout.getFooterHeight(), 0.0F, 0.0F, this.width, 2, 32, 2);
-        context.blit(RenderPipelines.GUI_TEXTURED, Screen.HEADER_SEPARATOR, 0, this.layout.getHeaderHeight() - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        context.blit(GuiPipeline.TEXTURED, Screen.FOOTER_SEPARATOR, 0, this.height - this.layout.getFooterHeight(), 0.0F, 0.0F, this.width, 2, 32, 2);
+        context.blit(GuiPipeline.TEXTURED, Screen.HEADER_SEPARATOR, 0, this.layout.getHeaderHeight() - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
         this.extractMenuBackground(context, 0, this.layout.getHeaderHeight(), this.width, layout.getContentHeight());
-        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
+        super.extractRenderState(context);
     }
 
     public static class BackgroundedItemStackWidget extends ItemDisplayWidget{
@@ -120,9 +120,9 @@ public class RemainingItemsScreen extends Screen {
 
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
             context.fill(this.getX()-4, this.getY()-4, this.getX()+this.getWidth()+4, this.getY()+this.getHeight()+4, backgroundColor);
-            super.extractWidgetRenderState(context, mouseX, mouseY, deltaTicks);
+            super.extractWidgetRenderState(context);
         }
     }
 }
